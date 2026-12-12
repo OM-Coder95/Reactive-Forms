@@ -1,5 +1,10 @@
+/* Main Container */
+.container {
+  margin-top: 70px;
+  margin-bottom: 50px;
+}
 .ng-touched.ng-invalid,
 .ng-dirty.ng-invalid {
-    border-color: red;
-    border-width: 2px;
+  border-color: red;
+  border-width: 2px;
 }

@@ -9,6 +9,7 @@ import { AppRoutingModule } from 'src/app/shared/routing/app-routing.module';
 import { MainComponent } from './shared/components/forms/main/main.component';
 import { SignupComponent } from './shared/components/forms/signup/signup.component';
 import { Signup2Component } from './shared/components/forms/signup2/signup2.component';
+import { Signup3Component } from './shared/components/forms/signup3/signup3.component';
 
 @NgModule({
   declarations: [
@@ -17,12 +18,13 @@ import { Signup2Component } from './shared/components/forms/signup2/signup2.comp
     NavbarComponent,
     MainComponent,
     SignupComponent,
-    Signup2Component
+    Signup2Component,
+    Signup3Component
   ],
   imports: [
     BrowserModule,
     ReactiveFormsModule,
-    AppRoutingModule,
+    AppRoutingModule
 ],
   providers: [],
   bootstrap: [AppComponent]

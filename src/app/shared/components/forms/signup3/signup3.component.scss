@@ -1,0 +1,114 @@
+/* Main Container */
+.container {
+  margin-top: 70px;
+  margin-bottom: 50px;
+}
+
+/* Page Background */
+:host {
+  display: block;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #e0c3fc, #8ec5fc);
+  padding-top: 1px;
+}
+
+/* Card Styling */
+.card {
+  border: none;
+  border-radius: 20px;
+  background: #ffffff;
+  overflow: hidden;
+  box-shadow: 0 15px 40px rgba(74, 35, 120, 0.2);
+}
+
+/* Card Body */
+.card-body {
+  padding: 40px 35px;
+}
+
+/* Labels */
+.form-group label {
+  color: #54278f;
+  font-size: 14px;
+  font-weight: 700;
+  margin-bottom: 9px;
+}
+
+/* Input Fields */
+.form-control {
+  height: 46px;
+  border: 1.5px solid #d8c7ef;
+  border-radius: 10px;
+  padding: 10px 14px;
+  font-size: 14px;
+  background: #faf8ff;
+  transition: all 0.3s ease;
+}
+
+/* Input Focus */
+.form-control:focus {
+  border-color: #8e44ad;
+  background: #ffffff;
+  box-shadow: 0 0 0 4px rgba(142, 68, 173, 0.12);
+  outline: none;
+}
+
+/* Invalid Input */
+.form-control.ng-touched.ng-invalid {
+  border-color: #e74c3c;
+}
+
+/* Valid Input */
+.form-control.ng-touched.ng-valid {
+  border-color: #27ae60;
+}
+
+/* Error Messages */
+.text-danger {
+  display: block;
+  font-size: 12px;
+  color: #e74c3c !important;
+  margin-top: 7px;
+  font-weight: 500;
+}
+
+/* Form Group Spacing */
+.form-group {
+  margin-bottom: 25px;
+}
+
+/* Signup Button */
+.btn-primary {
+  height: 46px;
+  border: none;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #8e44ad, #5e35b1);
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  transition: all 0.3s ease;
+}
+
+/* Button Hover */
+.btn-primary:hover {
+  background: linear-gradient(135deg, #732d91, #4527a0);
+  transform: translateY(-3px);
+  box-shadow: 0 8px 18px rgba(94, 53, 177, 0.3);
+}
+
+/* Button Active */
+.btn-primary:active {
+  transform: translateY(0);
+}
+
+/* Mobile Responsive */
+@media (max-width: 576px) {
+  .container {
+    margin-top: 30px;
+  }
+
+  .card-body {
+    padding: 25px 20px;
+  }
+}

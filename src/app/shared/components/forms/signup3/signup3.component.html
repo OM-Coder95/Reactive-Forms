@@ -1,0 +1,57 @@
+<div class="container">
+    <div class="row">
+        <div class="col-md-6 offset-md-3">
+            <div class="card">
+                <div class="card-body">
+                    <div class="text-center mb-4">
+                        <h3 style="color: #6c3483; font-weight: 700;">
+                            Create Your Account
+                        </h3>
+                        <p class="text-muted">
+                            Enter your details to get started.
+                        </p>
+                    </div>
+
+                    <form [formGroup]="signupForm">
+                        <div class="form-group">
+                            <label for="username">Username</label>
+                            <input type="text" formControlName="username" class="form-control">
+                            <strong class="text-danger"
+                                *ngIf="control['username'].touched && control['username'].hasError('required')">
+                                username is a required field!
+                            </strong>
+                            <ng-container *ngIf="control['username'].dirty">
+                                <strong class="text-danger" *ngIf="control['username'].hasError('minlength')">
+                                    actual length is {{control['username'].errors?.['minlength'].actualLength}}
+                                    required length is {{control['username'].errors?.['minlength'].requiredLength}}
+                                </strong>
+                                <strong class="text-danger" *ngIf="control['username'].hasError('maxlength')">
+                                    actual length is {{control['username'].errors?.['maxlength'].actualLength}}
+                                    required length is {{control['username'].errors?.['maxlength'].requiredLength}}
+                                </strong>
+                                <strong class="text-danger" *ngIf="control['username'].hasError('pattern')">
+                                    invalid username!
+                                </strong>
+                            </ng-container>
+
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email</label>
+                            <input type="text" formControlName="email" class="form-control">
+                            <strong class="text-danger"
+                                *ngIf="control['email'].touched && control['email'].hasError('required')">
+                                email is a required field!
+                            </strong>
+                            <strong class="text-danger" *ngIf="control['email'].hasError('pattern')">
+                                invalid email!
+                            </strong>
+                        </div>
+                        <div class="form-group">
+                            <button class="btn btn-sm btn-primary w-100">sign up</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

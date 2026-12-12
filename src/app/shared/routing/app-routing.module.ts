@@ -4,6 +4,7 @@ import { UserRegistrationComponent } from '../components/forms/user-registration
 import { MainComponent } from '../components/forms/main/main.component';
 import { SignupComponent } from '../components/forms/signup/signup.component';
 import { Signup2Component } from '../components/forms/signup2/signup2.component';
+import { Signup3Component } from '../components/forms/signup3/signup3.component';
 
 
 const routes: Routes = [
@@ -22,6 +23,10 @@ const routes: Routes = [
   {
     path : 'signup2',
     component : Signup2Component
+  },
+  {
+    path : 'signup3',
+    component : Signup3Component
   }
 ]
 
