@@ -1,0 +1,116 @@
+
+/* Main Container */
+.container {
+    margin-top: 65px;
+    margin-bottom: 50px;
+}
+
+/* Card Design */
+.card {
+    background: #20232e !important;
+    border: none;
+    border-radius: 18px;
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.35);
+    overflow: hidden;
+}
+
+/* Card Body */
+.card-body {
+    padding: 40px 35px;
+}
+
+/* Labels */
+.form-group label {
+    color: #f5c542;
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 9px;
+    letter-spacing: 0.5px;
+}
+
+/* Input Fields */
+.form-control {
+    background: #303442;
+    color: #ffffff;
+    border: 1px solid #454b5c;
+    border-radius: 9px;
+    height: 46px;
+    padding: 10px 14px;
+    font-size: 14px;
+    transition: 0.3s ease;
+}
+
+/* Placeholder */
+.form-control::placeholder {
+    color: #a0a5b1;
+}
+
+/* Input Focus */
+.form-control:focus {
+    background: #303442;
+    color: #ffffff;
+    border-color: #f5c542;
+    box-shadow: 0 0 0 3px rgba(245, 197, 66, 0.15);
+}
+
+/* Invalid Input */
+.form-control.ng-touched.ng-invalid {
+    border: 1px solid #ff5252;
+}
+
+/* Valid Input */
+.form-control.ng-touched.ng-valid {
+    border: 1px solid #4caf50;
+}
+
+/* Error Messages */
+.text-danger {
+    display: block;
+    color: #ff6b6b !important;
+    font-size: 12px;
+    margin-top: 7px;
+    font-weight: 500;
+}
+
+/* Form Group Spacing */
+.form-group {
+    margin-bottom: 25px;
+}
+
+/* Signup Button */
+.btn-danger {
+    background: linear-gradient(135deg, #f5c542, #e09b13);
+    color: #20232e;
+    border: none;
+    border-radius: 9px;
+    height: 44px;
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    transition: all 0.3s ease;
+}
+
+/* Button Hover */
+.btn-danger:hover {
+    background: linear-gradient(135deg, #ffda6b, #f5b82e);
+    color: #20232e;
+    transform: translateY(-3px);
+    box-shadow: 0 7px 18px rgba(245, 197, 66, 0.25);
+}
+
+/* Button Active */
+.btn-danger:active {
+    transform: translateY(0);
+}
+
+/* Mobile Responsive */
+@media (max-width: 576px) {
+    .container {
+        margin-top: 30px;
+    }
+
+    .card-body {
+        padding: 25px 20px;
+    }
+}

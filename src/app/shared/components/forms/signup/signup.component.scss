@@ -1,0 +1,103 @@
+
+/* Page background */
+.container {
+    margin-top: 60px;
+    margin-bottom: 40px;
+}
+
+/* Signup Card */
+.card {
+    background: #ffffff !important;
+    color: #333 !important;
+    border: none;
+    border-radius: 15px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+    overflow: hidden;
+}
+
+/* Card Body */
+.card-body {
+    padding: 35px;
+}
+
+/* Form Labels */
+.form-group label {
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: #333;
+}
+
+/* Input Fields */
+.form-control {
+    height: 45px;
+    border: 1px solid #ced4da;
+    border-radius: 8px;
+    padding: 10px 14px;
+    font-size: 14px;
+    transition: all 0.3s ease;
+}
+
+/* Input Focus */
+.form-control:focus {
+    border-color: #007bff;
+    box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.15);
+    outline: none;
+}
+
+/* Invalid Input */
+.form-control.ng-touched.ng-invalid {
+    border: 1px solid #dc3545;
+}
+
+/* Valid Input */
+.form-control.ng-touched.ng-valid {
+    border: 1px solid #28a745;
+}
+
+/* Validation Messages */
+.text-danger {
+    display: block;
+    font-size: 12px;
+    margin-top: 6px;
+    font-weight: 500;
+}
+
+/* Signup Button */
+.btn-primary {
+    background: linear-gradient(135deg, #007bff, #0056b3);
+    border: none;
+    border-radius: 8px;
+    padding: 11px;
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    transition: all 0.3s ease;
+}
+
+/* Button Hover */
+.btn-primary:hover {
+    background: linear-gradient(135deg, #0056b3, #003d80);
+    transform: translateY(-2px);
+    box-shadow: 0 5px 12px rgba(0, 86, 179, 0.3);
+}
+
+/* Button Click */
+.btn-primary:active {
+    transform: translateY(0);
+}
+
+/* Form Group Spacing */
+.form-group {
+    margin-bottom: 22px;
+}
+
+/* Mobile Responsive */
+@media (max-width: 576px) {
+    .container {
+        margin-top: 25px;
+    }
+
+    .card-body {
+        padding: 22px;
+    }
+}
