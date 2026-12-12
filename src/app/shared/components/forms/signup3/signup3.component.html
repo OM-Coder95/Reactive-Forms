@@ -42,7 +42,7 @@
                                 *ngIf="control['email'].touched && control['email'].hasError('required')">
                                 email is a required field!
                             </strong>
-                            <strong class="text-danger" *ngIf="control['email'].hasError('pattern')">
+                            <strong class="text-danger" *ngIf="control['email'].dirty && control['email'].hasError('pattern')">
                                 invalid email!
                             </strong>
                         </div>

@@ -10,6 +10,7 @@ import { MainComponent } from './shared/components/forms/main/main.component';
 import { SignupComponent } from './shared/components/forms/signup/signup.component';
 import { Signup2Component } from './shared/components/forms/signup2/signup2.component';
 import { Signup3Component } from './shared/components/forms/signup3/signup3.component';
+import { Signup4Component } from './shared/components/forms/signup4/signup4.component';
 
 @NgModule({
   declarations: [
@@ -19,7 +20,8 @@ import { Signup3Component } from './shared/components/forms/signup3/signup3.comp
     MainComponent,
     SignupComponent,
     Signup2Component,
-    Signup3Component
+    Signup3Component,
+    Signup4Component
   ],
   imports: [
     BrowserModule,

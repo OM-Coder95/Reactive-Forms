@@ -1,0 +1,114 @@
+/* Component Background */
+:host {
+  display: block;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #134e5e, #71b280);
+  padding: 1px 0;
+}
+
+/* Main Container */
+.container {
+  margin-top: 70px;
+  margin-bottom: 50px;
+}
+
+/* Card Styling */
+.card {
+  background: rgba(255, 255, 255, 0.95);
+  border: none;
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+}
+
+/* Card Body */
+.card-body {
+  padding: 40px 35px;
+}
+
+/* Labels */
+.form-group label {
+  color: #134e5e;
+  font-size: 14px;
+  font-weight: 700;
+  margin-bottom: 9px;
+}
+
+/* Input Fields */
+.form-control {
+  height: 46px;
+  background: #f5faf8;
+  border: 1px solid #c5ded5;
+  border-radius: 9px;
+  padding: 10px 14px;
+  font-size: 14px;
+  transition: all 0.3s ease;
+}
+
+/* Input Focus */
+.form-control:focus {
+  background: #ffffff;
+  border-color: #219a80;
+  box-shadow: 0 0 0 4px rgba(33, 154, 128, 0.15);
+  outline: none;
+}
+
+/* Invalid Input */
+.form-control.ng-touched.ng-invalid {
+  border: 1px solid #e74c3c;
+}
+
+/* Valid Input */
+.form-control.ng-touched.ng-valid {
+  border: 1px solid #27ae60;
+}
+
+/* Error Messages */
+.text-danger {
+  display: block;
+  color: #dc3545 !important;
+  font-size: 12px;
+  font-weight: 500;
+  margin-top: 7px;
+}
+
+/* Form Group Spacing */
+.form-group {
+  margin-bottom: 24px;
+}
+
+/* Signup Button */
+.btn-primary {
+  height: 46px;
+  background: linear-gradient(135deg, #134e5e, #219a80);
+  border: none;
+  border-radius: 9px;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  transition: all 0.3s ease;
+}
+
+/* Button Hover */
+.btn-primary:hover {
+  background: linear-gradient(135deg, #0d3945, #16745f);
+  transform: translateY(-3px);
+  box-shadow: 0 7px 18px rgba(19, 78, 94, 0.3);
+}
+
+/* Button Active */
+.btn-primary:active {
+  transform: translateY(0);
+}
+
+/* Mobile Responsive */
+@media (max-width: 576px) {
+  .container {
+    margin-top: 30px;
+  }
+
+  .card-body {
+    padding: 25px 20px;
+  }
+}
