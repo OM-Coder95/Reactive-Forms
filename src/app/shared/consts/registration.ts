@@ -1,0 +1,22 @@
+export const countriesArr : Array<string> = [
+  'India',
+  'United States',
+  'United Kingdom',
+  'Canada',
+  'Australia',
+  'Germany',
+  'France',
+  'Japan',
+  'China',
+  'Russia',
+  'Brazil',
+  'South Africa',
+  'Italy',
+  'Spain',
+  'New Zealand',
+  'Singapore',
+  'Nepal',
+  'Bangladesh',
+  'Pakistan',
+  'Sri Lanka'
+];

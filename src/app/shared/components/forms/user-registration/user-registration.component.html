@@ -1,6 +1,6 @@
 <div class="container">
     <div class="row">
-        <div class="col-md-6 offset-md-3">
+        <div class="col-md-8 offset-md-2">
             <div class="card bg-dark text-white">
                 <div class="card-body">
                     <form [formGroup]="userRegistrationForm" (ngSubmit)="onRegister()">
@@ -37,6 +37,88 @@
                                 *ngIf="control['email'].dirty && control['email'].hasError('pattern')">
                                 Please enter a valid email address!
                             </strong>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="empId">Employee Id</label>
+                            <input type="text" formControlName="empId" class="form-control">
+                            <strong class="text-danger"
+                                *ngIf="control['empId'].touched && control['empId'].hasError('required')">
+                                Employee Id is a required field
+                            </strong>
+                            <strong class="text-danger"
+                                *ngIf="control['empId'].dirty && control['empId'].hasError('invalidEmpId')">
+                                {{control['empId'].errors?.['invalidEmpId']}}
+                            </strong>
+                        </div>
+
+                        <div class="form-group">
+                            <label [for]="gender" *ngFor="let gender of genderArr" class="mr-2">
+                                <input type="radio" [value]="gender" formControlName="gender" name="gender"
+                                    [id]="gender"> {{gender}}</label>
+                        </div>
+
+                        <div class="row" formGroupName="address">
+                            <div class="col-md-6" formGroupName="current">
+                                <h3>Current Address</h3>
+                                <div class="form-group">
+                                    <label for="curr-country">Country*</label>
+                                    <select formControlName="country" id="curr-country" class="form-control">
+                                        <option [value]="null">Select Country</option>
+                                        <option [value]="country" *ngFor="let country of countriesArr">{{country}}
+                                        </option>
+                                    </select>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="curr-state">State<sup>*</sup></label>
+                                    <input type="text" formControlName="state" id="curr-state" class="form-control">
+                                </div>
+                                <div class="form-group">
+                                    <label for="curr-city">City<sup>*</sup></label>
+                                    <input type="text" formControlName="city" id="curr-city" class="form-control">
+                                </div>
+                                <div class="form-group">
+                                    <label for="curr-pincode">Pincode<sup>*</sup></label>
+                                    <input type="text" formControlName="pincode" id="curr-pincode" class="form-control">
+                                </div>
+                            </div>
+
+                            <div class="col-md-6" formGroupName="permanent">
+                                <h3>Permanent Address</h3>
+                                <div class="form-group">
+                                    <label for="per-country">Country*</label>
+                                    <select formControlName="country" id="per-country" class="form-control">
+                                        <option [value]="null">Select Country</option>
+                                        <option [value]="country" *ngFor="let country of countriesArr">{{country}}
+                                        </option>
+                                    </select>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="per-state">State<sup>*</sup></label>
+                                    <input type="text" formControlName="state" id="per-state" class="form-control">
+                                </div>
+                                <div class="form-group">
+                                    <label for="per-city">City<sup>*</sup></label>
+                                    <input type="text" formControlName="city" id="per-city" class="form-control">
+                                </div>
+                                <div class="form-group">
+                                    <label for="per-pincode">Pincode<sup>*</sup></label>
+                                    <input type="text" formControlName="pincode" id="per-pincode" class="form-control">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-12">
+                                <div class="from-group">
+                                    <label for="isAddressSame">
+                                        <input type="checkbox" formControlName="isAddressSame" id="isAddressSame"> Is
+                                        Address Same?
+                                    </label>
+                                </div>
+                            </div>
                         </div>
 
                         <div class="form-group">
