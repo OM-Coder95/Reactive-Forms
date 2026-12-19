@@ -216,7 +216,7 @@
                         </div>
 
                         <div class="row">
-                            <div class="col-md-7">
+                            <div class="col-12">
                                 <label for="password">Password*</label>
                                 <div class="input-group mb-3">
                                     <input [type]="showPassword ? 'text' : 'password'" class="form-control"
@@ -232,29 +232,27 @@
                                         </button>
                                     </div>
                                 </div>
-                            </div>
-                            <!-- Password Validation Box -->
-                            <div class="col-md-5" *ngIf="!isPasswordValid">
-                                <div class="password-validation-box">
-                                    <h6>Password must contain:</h6>
-                                    <ul>
-
-                                        <li *ngFor="let item of passwordRequirements" [ngClass]="({
+                                <ng-container *ngIf="!isPasswordValid && control['password'].dirty">
+                                    <div class="password-validation-box">
+                                        <h6>Password must contain:</h6>
+                                        <ul>
+                                            <li *ngFor="let item of passwordRequirements" [ngClass]="({
                                             'valid' : item.valid,
                                             'invalid' : !item.valid
                                         })">
-
-                                            <i class="fa-solid" [ngClass]="{
+                                                <i class="fa-solid" [ngClass]="{
                             'fa-check': item.valid,
                             'fa-xmark': !item.valid
                         }">
-                                            </i>
-                                            {{ item.message }}
-                                        </li>
-                                    </ul>
-                                </div>
+                                                </i>
+                                                {{ item.message }}
+                                            </li>
+                                        </ul>
+                                    </div>
+                                </ng-container>
                             </div>
                         </div>
+                        
                         <div class="row">
                             <div class="col mb-3">
                                 <label for="confirmPassword">Confirm Password*</label>
