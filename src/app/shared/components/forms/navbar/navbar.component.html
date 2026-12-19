@@ -6,7 +6,10 @@
         <span class="navbar-toggler-icon"></span>
     </button>
 
-    <div class="collapse navbar-collapse show" id="navbarSupportedContent">
+    <div class="collapse navbar-collapse" [ngClass]="({
+        show :isNavbarOpen,
+        '' : !isNavbarOpen 
+    })" id="navbarSupportedContent">
         <ul class="navbar-nav mr-auto">
             <li class="nav-item" routerLinkActive="active">
                 <a class="nav-link" routerLink="">Reactive Forms</a>
