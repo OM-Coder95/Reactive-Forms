@@ -1,6 +1,6 @@
 <div class="container">
     <div class="row">
-        <div class="col-md-6 offset-md-3">
+        <div class="col-md-8 offset-md-2">
             <div class="card bg-secondary text-white">
                 <div class="card-body">
                     <h3 class="text-center mb-4">Create Your Account</h3>
@@ -62,7 +62,7 @@
                             </label>
                         </div>
 
-                        <div formArrayName="skills">
+                        <div formArrayName="skills" class="mb-3">
                             <div class="row" *ngFor="let skill of skillsArr.controls; let i = index">
                                 <div class="col-8">
                                     <div class="form-group">
@@ -92,6 +92,7 @@
 
                         <div class="row" formGroupName="address">
                             <div class="col-md-6" formGroupName="current">
+                                <h3>Current Address</h3>
                                 <div class="form-group">
                                     <label for="cur-country">Country</label>
                                     <select formControlName="country" id="curr-city" class="form-control">
@@ -114,6 +115,7 @@
                                 </div>
                             </div>
                             <div class="col-md-6" formGroupName="permanent">
+                                <h3>Permanent Address</h3>
                                 <div class="form-group">
                                     <label for="per-country">Country</label>
                                     <select formControlName="country" id="per-city" class="form-control">
@@ -146,6 +148,120 @@
                                         Addres Same?
                                     </label>
                                 </div>
+                            </div>
+                        </div>
+
+                        <div formArrayName="dependents">
+                            <div class="row" [formGroupName]="i"
+                                *ngFor="let dependent of dependentsArr.controls; let i = index">
+                                <div class="col-md-10">
+                                    <div class="row">
+                                        <div class="col-md-3">
+                                            <div class="form-group">
+                                                <label for="fullName">Full Name</label>
+                                                <input type="text" class="form-control" formControlName="fullName">
+                                            </div>
+                                        </div>
+                                        <div class="col-md-3">
+                                            <div class="form-group">
+                                                <label for="relationship">Relationship</label>
+                                                <input type="text" class="form-control" formControlName="relationship">
+                                            </div>
+                                        </div>
+                                        <div class="col-md-3">
+                                            <div class="form-group">
+                                                <label for="cityzonship">Cityzonship</label>
+                                                <select class="form-control" formControlName="cityzonship">
+                                                    <option [ngValue]="c" *ngFor="let c of countriesArr">{{c}}</option>
+                                                </select>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-3">
+                                            <div class="form-group">
+                                                <label for="isTravelingWithYou">Is Traveling</label>
+                                                <select class="form-control" formControlName="isTravelingWithYou">
+                                                    <option [ngValue]="true">Yes</option>
+                                                    <option [ngValue]="false">No</option>
+                                                </select>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-2">
+                                    <div class="form-group">
+                                        <label for="">&nbsp;</label> <br>
+                                        <button type="button" *ngIf="i > 0" (click)="onDependentRemove(i)"
+                                            class="btn btn-sm btn-danger">Remove</button>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-12">
+                                    <div class="form-group">
+                                        <button type="button" class="btn btn-sm btn-primary"
+                                            *ngIf="dependentsArr.controls.length < 3; else dependentLimitExceeded"
+                                            [disabled]="dependentsArr.invalid" (click)="onDependentAdd()">Add
+                                            Dependent</button>
+                                        <ng-template #dependentLimitExceeded>
+                                            <strong class="text-danger">
+                                                <p class="alert alert-info">
+                                                    You can Add only 3 Dependents!
+                                                </p>
+                                            </strong>
+                                        </ng-template>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-12 mb-2">
+                                <label for="password">Password</label>
+                                <div class="input-group">
+                                    <input [type]="isPasswordVisible ? 'text' : 'password'" class="form-control"
+                                        formControlName="password">
+                                    <div class="input-group-append">
+                                        <button type="button" class="btn btn-sm btn-outline-secondary"
+                                            (click)="togglePassword()">
+                                            <i class="fa-solid" [ngClass]="({
+                                                'fa-eye' : isPasswordVisible,
+                                                'fa-eye-slash' : !isPasswordVisible
+                                            })"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                                <strong class="text-danger"
+                                    *ngIf="control['password'].touched && control['password'].hasError('required')">
+                                    Password is a required filed!
+                                </strong>
+                                <strong class="text-danger"
+                                    *ngIf="control['password'].dirty && control['password'].hasError('pattern')">
+                                    Invalid Password! Password must contain one uppercase letter, one lowercase letter,
+                                    one number, one Special character (Hello@123)
+                                </strong>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-12 mb-2">
+                                <label for="confirmPassword">Confirm Password</label>
+                                <div class="input-group">
+                                    <input [type]="isConfirmPasswordVisible ? 'text' : 'password'" class="form-control"
+                                        formControlName="confirmPassword">
+                                    <div class="input-group-append">
+                                        <button type="button" class="btn btn-sm btn-outline-secondary"
+                                            (click)="toggleConfirmPassword()">
+                                            <i class="fa-solid" [ngClass]="({
+                                                'fa-eye' : isConfirmPasswordVisible,
+                                                'fa-eye-slash' : !isConfirmPasswordVisible
+                                            })"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                                <strong class="text-danger"
+                                    *ngIf="control['confirmPassword'].dirty && control['confirmPassword'].hasError('passwordMissMatch')">
+                                    Password and Confirm Password do not match.
+                                </strong>
                             </div>
                         </div>
 

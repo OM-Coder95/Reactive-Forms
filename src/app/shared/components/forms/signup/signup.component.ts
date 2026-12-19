@@ -15,6 +15,8 @@ export class SignupComponent implements OnInit {
   @Input() signupForm !: FormGroup;
   genderArr: Array<string> = ['Male', 'Female', 'Other'];
   countriesArr: Array<string> = countriesArr;
+  isPasswordVisible: boolean = false;
+  isConfirmPasswordVisible: boolean = false;
 
   constructor() { }
 
@@ -22,6 +24,8 @@ export class SignupComponent implements OnInit {
     this.createSignupForm();
     this.checkboxHandler();
     this.permanentAddressHandler();
+    this.confirmPasswordHandler();
+    this.validateConfirmPassword();
   }
 
   createSignupForm() {
@@ -31,21 +35,12 @@ export class SignupComponent implements OnInit {
       empId: new FormControl(null, [Validators.required, EmpIdValidator.isEmpIdValid]),
       gender: new FormControl('Male'),
       skills: new FormArray([new FormControl(null, [Validators.required])]),
-      address: new FormGroup({
-        current: new FormGroup({
-          country: new FormControl(null, [Validators.required]),
-          state: new FormControl(null, [Validators.required]),
-          city: new FormControl(null, [Validators.required]),
-          pincode: new FormControl(null, [Validators.required]),
-        }),
-        permanent: new FormGroup({
-          country: new FormControl(null, [Validators.required]),
-          state: new FormControl(null, [Validators.required]),
-          city: new FormControl(null, [Validators.required]),
-          pincode: new FormControl(null, [Validators.required]),
-        })
-      }),
-      isAddressSame: new FormControl({ value: false, disabled: true })
+      address: this.getAddress(),
+      isAddressSame: new FormControl({ value: false, disabled: true }),
+      dependents: this.getDependentsArr(),
+      password: new FormControl(null, [Validators.required, Validators.minLength(8),
+      Validators.pattern(/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}$/)]),
+      confirmPassword: new FormControl({ value: null, disabled: true })
     })
   }
 
@@ -91,12 +86,93 @@ export class SignupComponent implements OnInit {
     this.skillsArr.removeAt(i);
   }
 
+  getAddress() {
+    return new FormGroup({
+      current: new FormGroup({
+        country: new FormControl(null, [Validators.required]),
+        state: new FormControl(null, [Validators.required]),
+        city: new FormControl(null, [Validators.required]),
+        pincode: new FormControl(null, [Validators.required]),
+      }),
+      permanent: new FormGroup({
+        country: new FormControl(null, [Validators.required]),
+        state: new FormControl(null, [Validators.required]),
+        city: new FormControl(null, [Validators.required]),
+        pincode: new FormControl(null, [Validators.required]),
+      })
+    })
+  }
+
+  getDependentsArr() {
+    return new FormArray([new FormGroup({
+      fullName: new FormControl(null, Validators.required),
+      relationship: new FormControl(null, Validators.required),
+      cityzonship: new FormControl("India"),
+      isTravelingWithYou: new FormControl(false)
+    })])
+  }
+
+  onDependentRemove(i: number) {
+    this.dependentsArr.removeAt(i);
+  }
+  onDependentAdd() {
+    if (this.dependentsArr.valid && this.dependentsArr.length < 3) {
+      this.dependentsArr.push(new FormGroup({
+        fullName: new FormControl(null, Validators.required),
+        relationship: new FormControl(null, Validators.required),
+        cityzonship: new FormControl("India"),
+        isTravelingWithYou: new FormControl(false)
+      }))
+    }
+  }
+
+  togglePassword() {
+    this.isPasswordVisible = !this.isPasswordVisible;
+  }
+
+  toggleConfirmPassword() {
+    this.isConfirmPasswordVisible = !this.isConfirmPasswordVisible;
+  }
+
+  confirmPasswordHandler() {
+    const passwordControl = this.signupForm.get('password');
+    const confirmPasswordControl = this.signupForm.get('confirmPassword');
+
+    passwordControl?.valueChanges
+      .subscribe(val => {
+        if (passwordControl.invalid) {
+          confirmPasswordControl?.disable();
+        } else {
+          confirmPasswordControl?.reset();
+          confirmPasswordControl?.enable();
+        }
+      })
+  }
+
+  validateConfirmPassword() {
+    const passwordControl = this.signupForm.get('password');
+    const confirmPasswordControl = this.signupForm.get('confirmPassword');
+
+    confirmPasswordControl?.valueChanges
+      .subscribe(val => {
+        if (val !== passwordControl?.value) {
+          confirmPasswordControl?.setErrors({ passwordMissMatch: 'Password and Confrim Password do not match' })
+        } else {
+          confirmPasswordControl?.setErrors(null)
+        }
+      })
+  }
+
   get control() {
     return this.signupForm.controls;
   }
 
   get skillsArr() {
     return this.signupForm.get('skills') as FormArray;
+  }
+
+  get dependentsArr() {
+    return this.signupForm.get('dependents') as FormArray;
   }
 
   onSignup() {
