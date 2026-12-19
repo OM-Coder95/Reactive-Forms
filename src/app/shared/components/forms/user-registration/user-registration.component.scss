@@ -8,3 +8,57 @@
   border-color: red;
   border-width: 2px;
 }
+
+.password-validation-box {
+
+    background-color: #fff;
+
+    border: 1px solid #ddd;
+
+    border-radius: 6px;
+
+    padding: 12px 15px;
+
+    margin-bottom: 15px;
+
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+
+
+    h6 {
+        font-weight: 600;
+        font-size: 14px;
+        margin-bottom: 10px;
+        color: #333;
+    }
+
+
+    ul {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+    }
+
+
+    li {
+        font-size: 12px;
+        margin-bottom: 7px;
+        transition: color 0.2s ease;
+    }
+
+
+    li.valid {
+        color: #198754;
+    }
+
+
+    li.invalid {
+        color: #dc3545;
+    }
+
+
+    i {
+        width: 16px;
+        margin-right: 5px;
+    }
+
+}

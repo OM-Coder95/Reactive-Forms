@@ -10,7 +10,7 @@
                         Join us today! Fill in your details.
                     </p>
 
-                    <form [formGroup]="signupForm">
+                    <form [formGroup]="signupForm" (ngSubmit)="onSignup()">
                         <div class="form-group">
                             <label for="username">Username</label>
                             <input type="text" formControlName="username" class="form-control">
@@ -45,6 +45,116 @@
                                 invalide email!
                             </strong>
                         </div>
+
+                        <div class="form-group">
+                            <label for="empId">Employee Id</label>
+                            <input type="text" class="form-control" formControlName="empId" id="empId">
+                            <strong class="text-danger"
+                                *ngIf="control['empId'].touched && control['empId'].hasError('required')">
+                                Employee Id is a required Field!
+                            </strong>
+                            <strong class="text-danger"
+                                *ngIf="control['empId'].touched && control['empId'].hasError('invalidEmpId')">
+                                {{control['empId'].errors?.['invalidEmpId']}}
+                            </strong>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="gender">Gender</label> <br>
+                            <label [for]="gender" *ngFor="let gender of genderArr" class="mr-2">
+                                <input type="radio" formControlName="gender" [value]="gender" [id]="gender">
+                                {{gender}}</label>
+                        </div>
+
+                        <div formArrayName="skills">
+                            <div class="row" *ngFor="let skill of skillArr.controls; let i = index">
+                                <div class="col-10">
+                                    <div class="form-group">
+                                        <input type="text" class="form-control" [formControlName]="i">
+                                    </div>
+                                </div>
+                                <div class="col-2">
+                                    <button class="btn btn-sm btn-danger" *ngIf="i > 0"
+                                        (click)="onSkillRemove(i)">Remove</button>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-12">
+                                    <button class="btn btn-sm btn-primary" [disabled]="skillArr.invalid"
+                                        *ngIf="skillArr.controls.length < 5; else NoSkillExceed"
+                                        (click)="onSkillAdd()">Add Skill</button>
+
+                                    <ng-template #NoSkillExceed>
+                                        <p class="alert alert-info">
+                                            You can add 5 skills only!
+                                        </p>
+                                    </ng-template>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row" formGroupName="address">
+                            <div class="col-md-6" formGroupName="current">
+                                <div class="form-group">
+                                    <label for="cur-country">Country</label>
+                                    <select formControlName="country" id="cur-country" class="form-control">
+                                        <option [value]="null">Select Country</option>
+                                        <option [value]="country" *ngFor="let country of countriesArr">{{country}}
+                                        </option>
+                                    </select>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="curr-state">State</label>
+                                    <input type="text" formControlName="state" class="form-control" id="curr-state">
+                                </div>
+                                <div class="form-group">
+                                    <label for="curr-city">City</label>
+                                    <input type="text" formControlName="city" class="form-control" id="curr-city">
+                                </div>
+                                <div class="form-group">
+                                    <label for="curr-pincode">Pincode</label>
+                                    <input type="text" formControlName="pincode" class="form-control" id="curr-pincode">
+                                </div>
+                            </div>
+                            <div class="col-md-6" formGroupName="permanent">
+                                <div class="form-group">
+                                    <div class="form-group">
+                                        <label for="per-country">Country</label>
+                                        <select formControlName="country" id="per-country" class="form-control">
+                                            <option [value]="null">Select Country</option>
+                                            <option [value]="country" *ngFor="let country of countriesArr">{{country}}
+                                            </option>
+                                        </select>
+                                    </div>
+
+                                    <div class="form-group">
+                                        <label for="per-state">State</label>
+                                        <input type="text" formControlName="state" class="form-control" id="per-state">
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="per-city">City</label>
+                                        <input type="text" formControlName="city" class="form-control" id="per-city">
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="per-pincode">Pincode</label>
+                                        <input type="text" formControlName="pincode" class="form-control"
+                                            id="per-pincode">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-12">
+                                <div class="form-group">
+                                    <label for="isAddressSame">
+                                        <input type="checkbox" formControlName="isAddressSame" id="isAddressSame"> Is
+                                        Address Same?</label>
+                                </div>
+                            </div>
+                        </div>
+
                         <div class="form-group">
                             <button class="btn btn-sm btn-danger w-100">signup</button>
                         </div>

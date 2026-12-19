@@ -20,6 +20,5 @@ export class EmpIdValidator {
                 invalidEmpId: 'Invalid Emp Id (E123)'
             }
         }
-
     }
 }
